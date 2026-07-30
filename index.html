@@ -1,0 +1,464 @@
+<style>
+  /* ========================================
+   NUCLEAR WORDPRESS OVERRIDES
+   ======================================== */
+  header, footer, nav, aside, 
+  .site-header, .site-footer, .nav-menu, .menu, 
+  .custom-logo, .site-branding, .site-title, .site-description,
+  #masthead, #colophon, #sidebar, .sidebar {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      height: 0 !important;
+      width: 0 !important;
+      position: absolute !important;
+      pointer-events: none !important;
+  }
+
+  html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: auto !important;
+      background: #0f172a !important;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+
+  /* ========================================
+   MAIN APP UI
+   ======================================== */
+  #custom-comic-app {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      min-height: 100vh !important;
+      background-color: #0f172a;
+      z-index: 2147483640 !important;
+      color: #f8fafc;
+      box-sizing: border-box;
+  }
+
+  .app-header {
+      background: #1e293b;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 2px solid #334155;
+  }
+
+  .app-header h1 {
+      margin: 0 0 10px 0;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+  }
+
+  .start-btn {
+      background: #0284c7;
+      color: white;
+      padding: 16px 32px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-top: 20px;
+      transition: background 0.2s;
+  }
+  .start-btn:hover { background: #0369a1; }
+
+  /* ========================================
+   MODAL OVERLAY SYSTEM
+   ======================================== */
+  .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 2147483647 !important;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(5px);
+  }
+
+  .modal-content {
+      background: #1e293b;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      border: 1px solid #334155;
+      position: relative;
+  }
+
+  #error-modal .modal-content {
+      border: 2px solid #ef4444;
+      text-align: center;
+  }
+  #error-modal h2 { color: #ef4444; margin-top: 0; }
+  #error-modal p { color: #cbd5e1; margin-bottom: 25px; line-height: 1.5; }
+  .btn-error-close {
+      background: #ef4444;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+  }
+  .btn-error-close:hover { background: #dc2626; }
+
+  .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      color: #94a3b8;
+      font-size: 24px;
+      cursor: pointer;
+      background: none;
+      border: none;
+  }
+  .close-modal:hover { color: #f8fafc; }
+
+  .step-container { display: none; }
+  .step-container.active { display: block; }
+
+  .step-title {
+      color: #38bdf8;
+      margin: 0 0 15px 0;
+      font-size: 22px;
+  }
+
+  .modal-content label {
+      display: block;
+      margin-bottom: 8px;
+      color: #cbd5e1;
+      font-weight: bold;
+  }
+
+  select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #475569;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 16px;
+      box-sizing: border-box;
+      margin-bottom: 20px;
+      font-family: inherit;
+  }
+  
+  textarea { height: 100px; resize: vertical; }
+  select:focus, textarea:focus { outline: none; border-color: #38bdf8; }
+
+  .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+  }
+
+  .btn-nav {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+      background: #475569;
+      color: white;
+  }
+  .btn-nav:hover { background: #334155; }
+  .btn-next { background: #10b981; }
+  .btn-next:hover { background: #059669; }
+
+  /* ========================================
+   GALLERY & LOADER
+   ======================================== */
+  #gallery-container {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+  }
+
+  .comic-wrapper {
+      background: #fff;
+      padding: 15px;
+      border-radius: 4px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  }
+
+  .comic-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 4px solid #000;
+      background: #eee;
+  }
+
+  .comic-meta {
+      margin-top: 15px;
+      padding: 15px;
+      background: #f1f5f9;
+      color: #0f172a;
+      border-radius: 4px;
+      font-size: 14px;
+      border-left: 4px solid #0284c7;
+  }
+
+  .download-btn {
+      margin-top: 15px;
+      background: #10b981;
+      color: white;
+      padding: 12px;
+      border-radius: 4px;
+      display: block;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      box-sizing: border-box;
+  }
+  .download-btn:hover { background: #059669; }
+
+  #loader-overlay {
+      display: none;
+      flex-direction: column;
+      text-align: center;
+  }
+  .loader {
+      border: 4px solid #334155;
+      border-top: 4px solid #38bdf8;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px auto;
+  }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+  /* Hidden staging area to force image loads safely */
+  #staging-area { display: none; }
+</style>
+
+<div id="custom-comic-app">
+  <div class="app-header">
+      <h1>Custom Comic Creator</h1>
+      <p style="color: #94a3b8;">Build your 1-page graphic novel step-by-step.</p>
+      <button class="start-btn" onclick="openWizardModal()">Start New Comic</button>
+  </div>
+  
+  <div id="gallery-container"></div>
+  <div id="staging-area"></div>
+</div>
+
+<div class="modal-overlay" id="wizard-modal">
+  <div class="modal-content">
+      <button class="close-modal" onclick="closeModals()">×</button>
+      
+      <div class="step-container active" id="step-1">
+          <h2 class="step-title">Step 1: Art Style</h2>
+          <label for="input-style">Choose the visual aesthetic:</label>
+          <select id="input-style">
+              <option value="Classic 1990s superhero comic book art">90s Superhero Graphic Novel</option>
+              <option value="Gritty black and white noir detective comic">Dark Noir (Black &amp; White)</option>
+              <option value="Highly detailed Japanese Manga style">Japanese Manga</option>
+              <option value="Cyberpunk neon aesthetic, futuristic graphic novel">Neon Cyberpunk</option>
+              <option value="Whimsical fantasy watercolor comic art">Fantasy Watercolor</option>
+          </select>
+          <div class="modal-footer">
+              <div></div>
+              <button class="btn-nav btn-next" onclick="nextStep(2)">Next: Characters ➔</button>
+          </div>
+      </div>
+
+      <div class="step-container" id="step-2">
+          <h2 class="step-title">Step 2: Main Characters</h2>
+          <label for="input-chars">Who is in this scene? (Max 250 chars)</label>
+          <textarea id="input-chars" maxlength="250" placeholder="e.g., A towering humanoid robot with rusted armor and a glowing red eye..."></textarea>
+          <div class="modal-footer">
+              <button class="btn-nav" onclick="nextStep(1)">⬅ Back</button>
+              <button class="btn-nav btn-next" onclick="nextStep(3)">Next: Setting ➔</button>
+          </div>
+      </div>
+
+      <div class="step-container" id="step-3">
+          <h2 class="step-title">Step 3: The Setting</h2>
+          <label for="input-setting">Where does this take place? (Max 250 chars)</label>
+          <textarea id="input-setting" maxlength="250" placeholder="e.g., A ruined dystopian city overrun by glowing alien flora, heavy rain..."></textarea>
+          <div class="modal-footer">
+              <button class="btn-nav" onclick="nextStep(2)">⬅ Back</button>
+              <button class="btn-nav btn-next" onclick="nextStep(4)">Next: The Action ➔</button>
+          </div>
+      </div>
+
+      <div class="step-container" id="step-4">
+          <h2 class="step-title">Step 4: The Action</h2>
+          <label for="input-action">What is happening on this page? (Max 250 chars)</label>
+          <textarea id="input-action" maxlength="250" placeholder="e.g., The robot is dodging laser fire from above while trying to protect a small glowing artifact..."></textarea>
+          <div class="modal-footer">
+              <button class="btn-nav" onclick="nextStep(3)">⬅ Back</button>
+              <button class="btn-nav btn-next" style="background:#0284c7;" onclick="generateComic()">Generate Comic Page</button>
+          </div>
+      </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="error-modal">
+  <div class="modal-content">
+      <h2>Generation Error</h2>
+      <p id="error-message">Something went wrong while connecting to the AI server.</p>
+      <button class="btn-error-close" onclick="closeErrorAndResume()">Review Prompt &amp; Try Again</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="loader-overlay">
+  <div class="loader"></div>
+  <h2 style="color: #38bdf8;">Drawing your masterpiece...</h2>
+  <p style="color: #94a3b8;">Constructing panels and applying ink. This can take up to 30 seconds.</p>
+</div>
+
+<script>
+  const POLLINATIONS_URL = "https://image.pollinations.ai/prompt/";
+  let comicHistory = JSON.parse(localStorage.getItem('myComicHistory')) || [];
+
+  document.addEventListener('DOMContentLoaded', () => {
+      renderGallery();
+  });
+
+  function openWizardModal() {
+      document.getElementById('wizard-modal').style.display = 'flex';
+      nextStep(1);
+  }
+
+  function closeModals() {
+      document.getElementById('wizard-modal').style.display = 'none';
+      document.getElementById('error-modal').style.display = 'none';
+      document.getElementById('loader-overlay').style.display = 'none';
+  }
+
+  function showError(msg) {
+      closeModals();
+      document.getElementById('error-message').innerText = msg;
+      document.getElementById('error-modal').style.display = 'flex';
+  }
+
+  function closeErrorAndResume() {
+      document.getElementById('error-modal').style.display = 'none';
+      document.getElementById('wizard-modal').style.display = 'flex';
+  }
+
+  function nextStep(stepNumber) {
+      document.querySelectorAll('.step-container').forEach(el => el.classList.remove('active'));
+      document.getElementById('step-' + stepNumber).classList.add('active');
+  }
+
+  function generateComic() {
+      const style = document.getElementById('input-style').value;
+      const chars = document.getElementById('input-chars').value.trim();
+      const setting = document.getElementById('input-setting').value.trim();
+      const action = document.getElementById('input-action').value.trim();
+
+      if (!chars || !setting || !action) {
+          showError("Please fill out all the text fields so the AI has enough detail!");
+          return;
+      }
+
+      closeModals();
+      document.getElementById('loader-overlay').style.display = 'flex';
+
+      const safeChars = chars.substring(0, 250);
+      const safeSetting = setting.substring(0, 250);
+      const safeAction = action.substring(0, 250);
+
+      const baseDirectives = "1-page comic book layout, multiple panels, highly detailed";
+      const fullPrompt = `${baseDirectives}. Style: ${style}. Chars: ${safeChars}. Set: ${safeSetting}. Action: ${safeAction}.`;
+      
+      const seed = Math.floor(Math.random() * 9999999);
+      
+      // Removed nologo=true to prevent 400 Bad Request errors
+      const imageUrl = `${POLLINATIONS_URL}${encodeURIComponent(fullPrompt)}?width=768&height=1024&seed=${seed}`;
+
+      // Create physical DOM element instead of detached JS object
+      const stagingImg = document.createElement('img');
+      stagingImg.referrerPolicy = "no-referrer"; // Bypass strict WordPress/Server referrer blocks
+      
+      const timeoutId = setTimeout(() => {
+          stagingImg.src = ""; 
+          showError("The AI server took too long to respond. The service might be under heavy load right now.");
+      }, 40000);
+
+      stagingImg.onload = function() {
+          clearTimeout(timeoutId);
+          
+          const newComic = {
+              id: Date.now(),
+              url: imageUrl, 
+              promptData: { style, chars: safeChars, setting: safeSetting, action: safeAction },
+              date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString()
+          };
+
+          comicHistory.unshift(newComic);
+          if(comicHistory.length > 10) comicHistory.pop();
+          localStorage.setItem('myComicHistory', JSON.stringify(comicHistory));
+          
+          closeModals();
+          
+          document.getElementById('input-chars').value = '';
+          document.getElementById('input-setting').value = '';
+          document.getElementById('input-action').value = '';
+
+          renderGallery();
+          
+          // Cleanup staging area
+          document.getElementById('staging-area').innerHTML = '';
+      };
+
+      stagingImg.onerror = function() {
+          clearTimeout(timeoutId);
+          console.error("Failed to load image from:", imageUrl); // Log for debugging
+          showError("The AI generator rejected the request. The server might be temporarily blocking traffic or down. Check the console for the URL.");
+          document.getElementById('staging-area').innerHTML = '';
+      };
+
+      // Append to hidden staging area to force browser to prioritize load
+      document.getElementById('staging-area').appendChild(stagingImg);
+      stagingImg.src = imageUrl;
+  }
+
+  function renderGallery() {
+      const gallery = document.getElementById('gallery-container');
+      gallery.innerHTML = '';
+
+      comicHistory.forEach(comic => {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'comic-wrapper';
+          
+          wrapper.innerHTML = `
+              <img src="${comic.url}" alt="Generated Comic" referrerpolicy="no-referrer">
+              <div class="comic-meta">
+                  <strong>Scene Details:</strong><br>
+                  <em>Style:</em> ${comic.promptData.style}<br>
+                  <em>Characters:</em> ${comic.promptData.chars}<br>
+                  <em>Setting:</em> ${comic.promptData.setting}<br>
+                  <em>Action:</em> ${comic.promptData.action}<br><br>
+                  <small>Generated: ${comic.date}</small>
+              </div>
+              <a href="${comic.url}" target="_blank" class="download-btn" referrerpolicy="no-referrer">
+                  Open High-Res Comic Page (Right-Click to Save)
+              </a>
+          `;
+          gallery.appendChild(wrapper);
+      });
+  }
+</script>
